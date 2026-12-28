@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Treadmill Walks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231450d2'/%3E%3Cg fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 12l-1 7 4 7M15 19l-4 7M16 12l-5 3M16 12l5 4'/%3E%3C/g%3E%3Ccircle cx='17' cy='7' r='2.6' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="map">
+
+<div id="map" aria-label="World map of walks"></div>
+
+<main id="panel">
+  <div id="moods" role="group" aria-label="Kind of walk"></div>
+  <h1 id="place"></h1>
+  <p id="sub"></p>
+  <button id="hero" type="button" aria-label="Start this walk">
+    <img id="heroA" alt=""><img id="heroB" alt="">
+    <span id="heroGo"><kbd>Enter</kbd><b id="heroLabel"></b></span>
+  </button>
+  <ol id="walks"></ol>
+</main>
+
+<nav id="keys" aria-label="Keyboard controls">
+  <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> Hop cities</span>
+  <span><kbd>A–Z</kbd> Just type to search</span>
+  <button type="button" data-do="surprise"><kbd>0</kbd> Surprise me</button>
+  <button type="button" data-do="lessons"><kbd>/</kbd> <i id="kLess">Lessons</i></button>
+  <button type="button" data-do="add"><kbd>+</kbd> Add a video</button>
+  <button type="button" data-do="full"><kbd>F11</kbd> Full screen</button>
+  <div id="stats"></div>
+</nav>
+
+<section id="walk" aria-label="Walking video">
+  <div id="stage"><div id="yt"></div><div id="big" role="status"></div><p id="cap"></p></div>
+  <aside id="board" aria-label="Lesson board">
+    <header><b id="bNum"></b><span id="bName"></span><div id="bDots"></div></header>
+    <div id="bBody"></div>
+    <footer><button type="button" data-do="back"><kbd>,</kbd> Back</button><button type="button" data-do="ahead"><kbd>.</kbd> Skip</button><button type="button" data-do="lessons"><kbd>/</kbd> Lessons</button><button type="button" data-do="caps"><kbd>C</kbd> Captions</button></footer>
+  </aside>
+  <div id="track" title="Click to jump"><i></i></div>
+  <div id="bar">
+    <div class="where"><b id="wLabel"></b><span id="wPlace"></span></div>
+    <div class="num"><b id="wMiles">0.00</b><span>miles</span></div>
+    <div class="num"><b id="wTime">0:00</b><span>walking</span></div>
+    <div class="num"><b id="wSpeed">3.0</b><span>mph</span></div>
+    <div class="ctl">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Speed</span>
+      <button type="button" data-do="pause"><kbd>Space</kbd> <i id="cPause">Pause</i></button>
+      <span><kbd>←</kbd><kbd>→</kbd> 30 sec</span>
+      <button type="button" data-do="next"><kbd>N</kbd> Next</button>
+      <button type="button" data-do="mute"><kbd>M</kbd> <i id="cMute">Mute</i></button>
+      <button type="button" data-do="lesson"><kbd>L</kbd> <i id="cClass">Class</i></button>
+      <button type="button" data-do="full"><kbd>F</kbd> Full screen</button>
+      <button type="button" data-do="exit"><kbd>Esc</kbd> Map</button>
+    </div>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
+
+<dialog id="toc">
+  <h2>Mechanistic interpretability, on foot</h2>
+  <p>Twelve short spoken lessons that follow Stanford CS 221M.</p>
+  <ol id="tocList"></ol>
+  <div><span><kbd>↑</kbd><kbd>↓</kbd> Choose</span><span><kbd>Enter</kbd> Start</span><a id="tocLink" target="_blank" rel="noopener"><kbd>O</kbd> Open the Stanford material</a><button type="button" id="tocNo"><kbd>Esc</kbd> Close</button></div>
+</dialog>
+
+<dialog id="add">
+  <form method="dialog">
+    <h2>Add a walking video</h2>
+    <label>YouTube link<input id="aLink" type="url" autocomplete="off" placeholder="https://www.youtube.com/watch?v=" required></label>
+    <label>City or place<input id="aCity" type="text" autocomplete="off" required></label>
+    <label>Name for this walk<input id="aName" type="text" autocomplete="off" placeholder="Optional"></label>
+    <p id="aMsg"></p>
+    <div><button type="submit" value="ok"><kbd>Enter</kbd> Put it on the map</button><button type="button" id="aNo"><kbd>Esc</kbd> Cancel</button></div>
+  </form>
+</dialog>
+
+<script>
+if (location.protocol === 'file:') document.body.innerHTML =
+  '<main class="stop"><h1>Open this with Start Walking</h1><p>YouTube refuses to play inside a page that was opened straight from a folder. Go back to the folder and double-click <b>Start Walking</b> instead.</p></main>';
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
