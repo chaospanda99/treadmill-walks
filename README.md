@@ -6,7 +6,7 @@ A walking sim for your treadmill. Pick a city on a globe, drop down into the str
 
 There are 102 cities and 375 walks, about 620 hours of video, from Shibuya at night to Ipanema on a sunny day. While you walk, twelve short spoken lessons follow Stanford's [CS 221M, Mechanistic Interpretability](https://cs221m.github.io/). A board beside the street draws a diagram for every idea and quizzes you now and then.
 
-It is free to run. There is no account, no key and nothing to install.
+**[Try it in your browser](https://chaospanda99.github.io/treadmill-walks/)**. It is free, with no account and nothing to install.
 
 ## Best setup
 
@@ -16,9 +16,9 @@ It adjusts to your screen by itself, from a laptop up to 4K and ultrawide. If yo
 
 Use Chrome if you can. That is where 4K playback has been tested.
 
-## Try it
+## Run your own copy
 
-Press the green **Code** button, choose **Download ZIP**, and unzip it.
+You only need this if you want to change something. Press the green **Code** button, choose **Download ZIP**, and unzip it.
 
 **On Windows**, double-click `Start Walking`. Windows may ask if you trust a downloaded file. All it does is run `app/server.ps1`, which shows the app folder to your own computer and nobody else, then opens your browser.
 
